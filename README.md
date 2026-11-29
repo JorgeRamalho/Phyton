@@ -83,5 +83,5 @@ Não confundir com `pages/docs.html` (mapa da linguagem Python para o aluno).
 | [docs/04-estrutura.md](docs/04-estrutura.md) | Organização de pastas e arquivos |
 | [docs/05-convencoes.md](docs/05-convencoes.md) | Convenções para evoluir o código |
 
-💿 ## Autor: Jorge R. Barbosa 💼 LinkedIn: https://www.linkedin.com/in/jorge-r-barbosa-aabb0417b/
+💿 ## Autor: Jorge R. Barbosa 💼 LinkedIn: https://www.linkedin.com/in/jorge-ramalho-barbosa-aabb0417b/
 👾 GitHub: https://github.com/JorgeRamalho ☎️ Contato: 41 99143-4153
