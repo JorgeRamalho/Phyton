@@ -1,20 +1,37 @@
-📌 ## Academia Phyton 🐍 - Programação Scholl
+# PhytonFree
 
-🌐 ## Website Link do projeto online: https://phyton-ten.vercel.app/
+Portal de estudos em Python para quem começa do primeiro `print` e segue a trilha até o projeto final.
 
-📂 ## Repositório: https://github.com/JorgeRamalho/Phyton
+🌐 **Site:** [https://phyton-ten.vercel.app/](https://phyton-ten.vercel.app/)  
+📂 **Repositório:** [github.com/JorgeRamalho/Phyton](https://github.com/JorgeRamalho/Phyton)
 
-💻 ## Tecnologias
+## Sobre
 
-HTML CSS JavaScript Python FastAPI SQLite
+O PhytonFree é uma escola de programação no navegador: cadastro do aluno, sala de aula em vídeo, exercícios com pontuação e um mapa da linguagem. O progresso fica gravado no navegador. Com o motor Python ligado, a execução usa o interpretador da máquina, a matrícula fica no servidor e o progresso sincroniza.
 
-📲 ## Funcionalidades
+## Funcionalidades
 
-Portal de estudos em Python: área do aluno, documentação da linguagem, sala de aula, exercícios, sandbox e curva de evolução. Com a API ativa, o motor executa código real, autentica matrícula e sincroniza progresso.
+- Cadastro e área do aluno, com nível, XP, meta de estudo e próximo passo da trilha
+- Sala de aula com doze aulas em vídeo, notas e marcação de conclusão
+- Exercícios por módulo, do primeiro `print` ao projeto final, com correção e pontuação
+- Editor na página de exercícios para escrever e executar código Python
+- Curva de evolução com gráfico e progresso por módulo
+- Documentação da linguagem, com exemplos e links para a referência oficial
+- Motor local em FastAPI: executa Python, autentica a matrícula, grava o progresso em SQLite e emite JWT
+- Execução no navegador com Skulpt quando a API está desligada
+- Painel local de matrículas e progresso, em `pages/admin.html`
 
-📠 ## Como executar
+## Tecnologias
 
-Frontend:
+- HTML, CSS e JavaScript
+- Python com FastAPI, Uvicorn e Pydantic
+- SQLite e JWT (PyJWT)
+- Skulpt, para executar Python no navegador
+- pytest, nos testes da API
+
+## Como executar
+
+O front-end é um site estático. O script `start` sobe um servidor local na porta `4173`:
 
 ```bash
 git clone https://github.com/JorgeRamalho/Phyton.git
@@ -22,9 +39,9 @@ cd Phyton
 npm start
 ```
 
-Abre o servidor local em [http://localhost:4173](http://localhost:4173). A entrada do site é `index.html`. Com Live Server na porta `5501`, use [http://127.0.0.1:5501/index.html](http://127.0.0.1:5501/index.html).
+O site abre em `http://localhost:4173`. A entrada é o arquivo `index.html`, que também pode ser aberto direto no navegador. A API aceita ainda a origem do Live Server na porta `5501`.
 
-Motor Python (FastAPI) — execução real, matrícula no servidor e barra **Motor** na interface:
+Para execução real, matrícula no servidor e sincronização de progresso, instale as dependências do motor e use o script `api` (porta `8765`):
 
 ```bash
 cd backend
@@ -33,55 +50,37 @@ cd ..
 npm run api
 ```
 
-A API sobe em [http://127.0.0.1:8765](http://127.0.0.1:8765). Testes:
+A API sobe em `http://127.0.0.1:8765`. Com ela ligada, o laço da página inicial usa o Python da máquina, os exercícios podem ser corrigidos no servidor e o login grava a matrícula em `backend/data/`. A variável opcional `PHYTONFREE_JWT_SECRET` define o segredo do token.
+
+Os testes da API usam o script `test:api`:
 
 ```bash
 npm run test:api
 ```
 
-Com a API ativa:
+Sem a API, o portal continua com Skulpt no navegador e correção local.
 
-- O laço “Primeiro laço” na home usa o Python instalado na máquina
-- Exercícios podem ser corrigidos pelo servidor (`POST /api/exercises/check`)
-- Login e cadastro autenticam contra matrículas gravadas em `backend/data/`
-- O progresso (XP, aulas, exercícios) sincroniza com `POST /api/progress/push` e `pull`
-- A página `pages/exercicios.html` inclui um sandbox de código
-- O painel `pages/admin.html` lista matrículas e progresso (chave local `phytonfree-local-dev`)
-- **SQLite** em `backend/data/phytonfree.sqlite` (importa JSON legado na primeira subida)
-- **JWT** (`access_token`) — sync em `GET /api/progress/me` e `POST /api/progress/sync` sem reenviar senha
-- Atividades **code_run** (`e13`, `e14`) — o servidor executa o código e valida a saída
+## Estrutura do projeto
 
-Variável opcional de produção: `PHYTONFREE_JWT_SECRET`.
+O mapa completo das pastas está em [docs/04-estrutura.md](docs/04-estrutura.md). O índice da documentação de produto e engenharia fica em [docs/README.md](docs/README.md). A documentação da linguagem para o aluno é outra página: `pages/docs.html`.
 
-Sem API, o portal continua com Skulpt no navegador e correção local.
-
-## Pasta raiz
-
-A raiz contém apenas entrada e configuração:
-
-| Arquivo | Função |
+| Pasta ou arquivo | Função |
 | --- | --- |
-| `index.html` | Página inicial — único HTML na raiz |
-| `package.json` | Scripts e metadados do projeto |
-| `robots.txt` | Diretrizes para indexação |
-| `sitemap.xml` | Mapa de URLs públicas |
-| `site.webmanifest` | Identidade do app (PWA leve) |
-| `README.md` | Este arquivo |
+| `index.html` | Página inicial |
+| `pages/` | Telas do portal (aluno, cadastro, sala, exercícios, evolução, docs e painel) |
+| `css/` | Estilos por camada |
+| `js/` | Scripts do portal, da trilha e do cliente da API |
+| `backend/` | API FastAPI, SQLite e testes |
+| `assets/` | Marca e ícones |
+| `docs/` | Documentação extra do repositório |
 
-O restante vive em pastas por responsabilidade. Mapa completo: [docs/04-estrutura.md](docs/04-estrutura.md).
+## Autor
 
-## Documentação do projeto
+**Jorge R. Barbosa**  
+💼 LinkedIn: [jorge-ramalho-barbosa-aabb0417b](https://www.linkedin.com/in/jorge-ramalho-barbosa-aabb0417b/)  
+👾 GitHub: [JorgeRamalho](https://github.com/JorgeRamalho)  
+☎️ Contato: (41) 99143-4153
 
-Não confundir com `pages/docs.html` (mapa da linguagem Python para o aluno).
+## Licença
 
-| Documento | Conteúdo |
-| --- | --- |
-| [docs/README.md](docs/README.md) | Índice |
-| [docs/01-pesquisa.md](docs/01-pesquisa.md) | Pesquisa, público e referências |
-| [docs/02-planejamento.md](docs/02-planejamento.md) | Escopo, páginas e critérios |
-| [docs/03-arquitetura.md](docs/03-arquitetura.md) | Camadas técnicas e dados |
-| [docs/04-estrutura.md](docs/04-estrutura.md) | Organização de pastas e arquivos |
-| [docs/05-convencoes.md](docs/05-convencoes.md) | Convenções para evoluir o código |
-
-💿 ## Autor: Jorge R. Barbosa 💼 LinkedIn: https://www.linkedin.com/in/jorge-r-barbosa-aabb0417b/
-👾 GitHub: https://github.com/JorgeRamalho ☎️ Contato: 41 99143-4153
+Este projeto está sob a licença MIT.
